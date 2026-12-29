@@ -351,8 +351,8 @@
       background: var(--green);
       font: 800 13px "DM Sans", sans-serif;
       text-decoration: none;
-      cursor: not-allowed;
-      opacity: .88;
+      cursor: pointer;
+      opacity: 1;
       box-shadow: 0 8px 28px rgba(57,255,136,.12);
       transition: transform .2s ease, box-shadow .2s ease;
     }
@@ -508,9 +508,8 @@
           </div>
         </div>
 
-        <!-- Connect this button to the secure OAuth2 backend before enabling it. -->
-        <button class="verify-button" id="verifyButton" type="button" disabled>
-          <span id="buttonText">Verification setup in progress</span>
+        <button class="verify-button" id="verifyButton" type="button">
+          <span id="buttonText">Continue with Discord</span>
           <span class="button-arrow" aria-hidden="true">→</span>
         </button>
 
@@ -547,7 +546,7 @@
         panelDescription: "Verify your Discord account to receive the XO role and unlock the full House of XO experience.",
         authTitle: "Discord authentication",
         authText: "Official account sign-in",
-        buttonText: "Verification setup in progress",
+        buttonText: "Continue with Discord",
         privacyNote: "Your Discord password is never shared with House of XO.",
         discordLink: "Join our Discord"
       },
@@ -566,7 +565,7 @@
         panelDescription: "Vérifie ton compte Discord pour recevoir le rôle XO et accéder à toute la communauté House of XO.",
         authTitle: "Authentification Discord",
         authText: "Connexion officielle au compte",
-        buttonText: "Configuration de la vérification en cours",
+        buttonText: "Continuer avec Discord",
         privacyNote: "Ton mot de passe Discord n'est jamais communiqué à House of XO.",
         discordLink: "Rejoindre notre Discord"
       }
@@ -583,6 +582,18 @@
       document.getElementById("frBtn").classList.toggle("active", language === "fr");
       try { localStorage.setItem("houseofxo-language", language); } catch (_) {}
     }
+
+    // Start the Discord OAuth2 verification flow hosted by gene.hackerman.
+    const verifyButton = document.getElementById("verifyButton");
+    verifyButton.addEventListener("click", () => {
+      verifyButton.disabled = true;
+      verifyButton.style.cursor = "wait";
+      document.getElementById("buttonText").textContent =
+        document.documentElement.lang === "fr"
+          ? "Redirection vers Discord..."
+          : "Redirecting to Discord...";
+      window.location.assign("https://ald81166gx.apps.bot-hosting.cloud/auth/discord");
+    });
 
     document.getElementById("year").textContent = new Date().getFullYear();
     let savedLanguage = "en";
