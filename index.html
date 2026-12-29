@@ -321,6 +321,12 @@
       font-weight: 800;
     }
 
+    .discord-symbol svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+
     .discord-box strong {
       display: block;
       margin-bottom: 4px;
@@ -491,7 +497,11 @@
         </p>
 
         <div class="discord-box">
-          <div class="discord-symbol" aria-hidden="true">◎</div>
+          <div class="discord-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M19.73 5.08A18.1 18.1 0 0 0 15.3 3.7l-.55 1.12a16.8 16.8 0 0 0-5.5 0L8.7 3.7a18.1 18.1 0 0 0-4.43 1.38C1.47 9.2.71 13.22 1.09 17.18a18.2 18.2 0 0 0 5.43 2.75l1.17-1.9c-.64-.24-1.25-.54-1.82-.9l.44-.34c3.51 1.63 7.32 1.63 10.79 0l.45.34c-.58.36-1.19.66-1.83.9l1.17 1.9a18.1 18.1 0 0 0 5.43-2.75c.45-4.59-.77-8.57-3.59-12.1ZM8.72 14.8c-1.06 0-1.93-.97-1.93-2.16s.85-2.16 1.93-2.16 1.95.98 1.93 2.16c0 1.19-.85 2.16-1.93 2.16Zm6.56 0c-1.06 0-1.93-.97-1.93-2.16s.85-2.16 1.93-2.16 1.95.98 1.93 2.16c0 1.19-.85 2.16-1.93 2.16Z"/>
+            </svg>
+          </div>
           <div>
             <strong id="authTitle">Discord authentication</strong>
             <span id="authText">Official account sign-in</span>
