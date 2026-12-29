@@ -1,1 +1,278 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>House of XO | Verification</title>
+
+<meta name="theme-color" content="#050805">
+<meta name="description" content="Official House of XO Discord Verification Portal.">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --green: #39ff88;
+        --background: #050805;
+        --card: #101510;
+        --text: #f4fff7;
+        --muted: #929b94;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+        background:
+            radial-gradient(circle at 50% 40%, rgba(57,255,136,.13), transparent 45%),
+            #050805;
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 20px;
+    }
+
+    .language {
+        position: absolute;
+        top: 25px;
+        right: 30px;
+        display: flex;
+        gap: 8px;
+    }
+
+    .language button {
+        padding: 9px 13px;
+        background: #111811;
+        border: 1px solid #29352b;
+        border-radius: 8px;
+        color: #aab4ac;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .language button.active {
+        color: var(--green);
+        border-color: var(--green);
+        background: #102719;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 470px;
+        padding: 42px 35px;
+        text-align: center;
+        background: rgba(15, 21, 16, .96);
+        border: 1px solid rgba(57,255,136,.2);
+        border-radius: 22px;
+        box-shadow: 0 0 70px rgba(57,255,136,.08);
+    }
+
+    .logo {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        border-radius: 50%;
+        margin-bottom: 25px;
+        filter: drop-shadow(0 0 18px rgba(57,255,136,.25));
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 9px 16px;
+        border-radius: 30px;
+        background: rgba(57,255,136,.07);
+        border: 1px solid rgba(57,255,136,.3);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 23px;
+    }
+
+    h1 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 17px;
+    }
+
+    .description {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+    .security {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        color: #c2cec5;
+        font-size: 12px;
+        margin-bottom: 28px;
+    }
+
+    .security span {
+        color: var(--green);
+        font-size: 19px;
+    }
+
+    .verify {
+        width: 100%;
+        padding: 17px;
+        border: none;
+        border-radius: 11px;
+        background: var(--green);
+        color: #041108;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: not-allowed;
+        opacity: .8;
+    }
+
+    .notice {
+        margin-top: 16px;
+        color: #849087;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .footer {
+        border-top: 1px solid #273129;
+        margin-top: 30px;
+        padding-top: 20px;
+        color: #78837a;
+        font-size: 11px;
+    }
+
+    .footer strong {
+        color: var(--green);
+    }
+
+    @media (max-width: 500px) {
+        .container {
+            padding: 35px 22px;
+        }
+
+        .logo {
+            width: 145px;
+            height: 145px;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+
+        .language {
+            top: 15px;
+            right: 15px;
+        }
+    }
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="language">
+    <button id="enBtn" onclick="setLanguage('en')">🇬🇧 EN</button>
+    <button id="frBtn" onclick="setLanguage('fr')">🇫🇷 FR</button>
+</div>
+
+<main class="container">
+
+    <img
+        src="logo%20house%20of%20xo.png"
+        alt="House of XO"
+        class="logo"
+    >
+
+    <div class="badge" id="badge">
+        HOUSE OF XO / VERIFICATION
+    </div>
+
+    <h1 id="title">Verify your account</h1>
+
+    <p class="description" id="description"></p>
+
+    <div class="security">
+        <span>✦</span>
+        <p id="security"></p>
+    </div>
+
+    <button class="verify" id="verifyButton" disabled></button>
+
+    <p class="notice" id="notice"></p>
+
+    <div class="footer">
+        HOUSE OF XO · <strong>XO TILL WE OVERDOSE.</strong>
+    </div>
+
+</main>
+
+<script>
+
+    const translations = {
+
+        en: {
+            badge: "HOUSE OF XO / VERIFICATION",
+            title: "Verify your account",
+            description:
+                "Welcome to House of XO!<br><br>" +
+                "Verify your Discord account to unlock full access to our community.",
+            security: "Secure Discord Authentication",
+            button: "🔒 VERIFY WITH DISCORD",
+            notice:
+                "Complete the verification process to access the House of XO community."
+        },
+
+        fr: {
+            badge: "HOUSE OF XO / VÉRIFICATION",
+            title: "Vérifie ton compte",
+            description:
+                "Bienvenue sur House of XO !<br><br>" +
+                "Vérifie ton compte Discord pour débloquer l'accès complet à notre communauté.",
+            security: "Authentification Discord sécurisée",
+            button: "🔒 VÉRIFIER AVEC DISCORD",
+            notice:
+                "Termine le processus de vérification pour accéder à la communauté House of XO."
+        }
+
+    };
+
+    function setLanguage(language) {
+
+        const t = translations[language];
+
+        document.documentElement.lang = language;
+
+        document.getElementById("badge").textContent = t.badge;
+        document.getElementById("title").textContent = t.title;
+        document.getElementById("description").innerHTML = t.description;
+        document.getElementById("security").textContent = t.security;
+        document.getElementById("verifyButton").textContent = t.button;
+        document.getElementById("notice").textContent = t.notice;
+
+        document.getElementById("enBtn").classList.toggle("active", language === "en");
+        document.getElementById("frBtn").classList.toggle("active", language === "fr");
+
+        localStorage.setItem("xo-language", language);
+    }
+
+    setLanguage(localStorage.getItem("xo-language") || "en");
+
+</script>
+```
+
+\</body> \</html>
 
